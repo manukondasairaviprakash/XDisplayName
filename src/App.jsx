@@ -5,20 +5,26 @@ function App() {
   const [lastName, setLastName] = useState("");
   const [fullName, setFullName] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFullName(firstName + " " + lastName);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (firstName.trim() === "" || lastName.trim() === "") {
+      setFullName("");
+      return;
+    }
+
+    setFullName(`${firstName} ${lastName}`);
   };
 
   return (
-    <div>
-      <h1>Display Full Name</h1>
+    <div className="App">
+      <h1>Full Name Display</h1>
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="firstName">First Name</label>
         <input
-          id="firstName"
           type="text"
+          id="firstName"
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)}
           required
@@ -26,8 +32,8 @@ function App() {
 
         <label htmlFor="lastName">Last Name</label>
         <input
-          id="lastName"
           type="text"
+          id="lastName"
           value={lastName}
           onChange={(e) => setLastName(e.target.value)}
           required
