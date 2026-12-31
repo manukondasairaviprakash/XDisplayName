@@ -5,42 +5,38 @@ function App() {
   const [lastName, setLastName] = useState("");
   const [fullName, setFullName] = useState("");
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setFullName(`${firstName} ${lastName}`);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFullName(firstName + " " + lastName);
   };
 
   return (
-    <div className="App">
+    <div>
       <h1>Display Full Name</h1>
 
       <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="firstName">First Name:</label>
-          <input
-            type="text"
-            id="firstName"
-            value={firstName}
-            onChange={(event) => setFirstName(event.target.value)}
-            required
-          />
-        </div>
+        <label htmlFor="firstName">First Name</label>
+        <input
+          id="firstName"
+          type="text"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          required
+        />
 
-        <div>
-          <label htmlFor="lastName">Last Name:</label>
-          <input
-            type="text"
-            id="lastName"
-            value={lastName}
-            onChange={(event) => setLastName(event.target.value)}
-            required
-          />
-        </div>
+        <label htmlFor="lastName">Last Name</label>
+        <input
+          id="lastName"
+          type="text"
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          required
+        />
 
         <button type="submit">Submit</button>
       </form>
 
-      {fullName && <h2>Full Name: {fullName}</h2>}
+      {fullName && <h2>{fullName}</h2>}
     </div>
   );
 }
