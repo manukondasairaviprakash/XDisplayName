@@ -8,12 +8,12 @@ function App() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (firstName.trim() === "" || lastName.trim() === "") {
+    if (!firstName || !lastName) {
       setFullName("");
       return;
     }
 
-    setFullName(`${firstName} ${lastName}`);
+    setFullName(firstName + " " + lastName);
   };
 
   return (
